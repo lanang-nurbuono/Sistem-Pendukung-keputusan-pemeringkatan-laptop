@@ -1,0 +1,48 @@
+{
+ "nama": "name",
+ "format": "id",
+ "duplikat": false,
+ "desimal": 4,
+ "kriteria": [
+  {
+   "nama": "Harga Laptop",
+   "kolom": "price",
+   "bobot": 0.2,
+   "jenis": "cost",
+   "metode": "angka",
+   "aturan": ""
+  },
+  {
+   "nama": "Benchmark Score",
+   "kolom": "processor",
+   "bobot": 0.35,
+   "jenis": "benefit",
+   "metode": "peta",
+   "aturan": "10th Gen Intel Core i3=40\r\n10th Gen Intel Core i3 1005G1=35\r\n10th Gen Intel Core i3 10110U=35\r\n10th Gen Intel Core i5 10210U=43\r\n10th Gen Intel Core i5 10300H=47\r\n10th Gen Intel Core i5 10310U=43\r\n10th Gen Intel Core i5 1035G1=47\r\n10th Gen Intel Core i5 1035G4=47\r\n10th Gen Intel Core i7=62\r\n10th Gen Intel Core i7 10750H=58\r\n10th Gen Intel Core i7 10870H=58\r\n11th Gen Intel Celeron N5100=22\r\n11th Gen Intel Core i3 1115G4=42\r\n11th Gen Intel Core i3 1125G4=42\r\n11th Gen Intel Core i5 11260H=63\r\n11th Gen Intel Core i5 11300H=55\r\n11th Gen Intel Core i5 11320H=63\r\n11th Gen Intel Core i5 1135G7=56\r\n11th Gen Intel Core i5 11400H=63\r\n11th Gen Intel Core i5 1155G7=56\r\n11th Gen Intel Core i7 1165G7=60\r\n11th Gen Intel Core i7 11800H=67\r\n11th Gen Intel Core i7 1185G7=67\r\n11th Gen Intel Core i7 1195G7=67\r\n12th Gen Intel Core i3 1215U=52\r\n12th Gen Intel Core i3 1220P=52\r\n12th Gen Intel Core i5 1230U=65\r\n12th Gen Intel Core i5 1235U=65\r\n12th Gen Intel Core i5 1240P=75\r\n12th Gen Intel Core i5 12450H=75\r\n12th Gen Intel Core i5 12500H=75\r\n12th Gen Intel Core i7 1250U=70\r\n12th Gen Intel Core i7 1255U=70\r\n12th Gen Intel Core i7 1260P=82\r\n12th Gen Intel Core i7 12650H=82\r\n12th Gen Intel Core i7 1265U=70\r\n12th Gen Intel Core i7 12700H=82\r\n12th Gen Intel Core i9 12900H=88\r\n13th Gen Intel 7 13700HX=91\r\n13th Gen Intel Core i3 1305U=55\r\n13th Gen Intel Core i3 1315U=55\r\n13th Gen Intel Core i5 1334U=69\r\n13th Gen Intel Core i5 1335U=69\r\n13th Gen Intel Core i5 1340P=79\r\n13th Gen Intel Core i5 13420H=79\r\n13th Gen Intel Core i5 13450HX=84\r\n13th Gen Intel Core i5 13500H=79\r\n13th Gen Intel Core i5 13500HX=84\r\n13th Gen Intel Core i7 1355U=74\r\n13th Gen Intel Core i7 1360P=85\r\n13th Gen Intel Core i7 13620H=85\r\n13th Gen Intel Core i7 13650HX=91\r\n13th Gen Intel Core i7 1365U=74\r\n13th Gen Intel Core i7 13700H=85\r\n13th Gen Intel Core i7 13700HX=91\r\n13th Gen Intel Core i9 13900H=92\r\n13th Gen Intel Core i9 13900HX=99\r\n13th Gen Intel Core i9 13950HX=99\r\n13th Gen Intel Core i9 13980HX=99\r\n3rd Gen AMD Athlon 3050U=21\r\n3rd Gen AMD Athlon Silver 3050U=21\r\n3rd Gen AMD Ryzen 3 3250U=34\r\n3rd Gen AMD Ryzen 5 3500U=42\r\n3rd Gen AMD Ryzen 5 3580U=42\r\n4th Gen AMD Ryzen 7 PRO 4750U=65\r\n4th Gen Intel Celeron N4020=18\r\n5th Gen AMD Ryzen 3 5300U=45\r\n5th Gen AMD Ryzen 3 5425U=45\r\n5th Gen AMD Ryzen 5 5500H=57\r\n5th Gen AMD Ryzen 5 5500U=57\r\n5th Gen AMD Ryzen 5 5600H=64\r\n5th Gen AMD Ryzen 5 5600HS=64\r\n5th Gen AMD Ryzen 5 5625U=64\r\n5th Gen AMD Ryzen 7 5700U=65\r\n5th Gen AMD Ryzen 7 5800H=72\r\n5th Gen AMD Ryzen 7 5800HS=72\r\n5th Gen AMD Ryzen 7 5800U=72\r\n5th Gen AMD Ryzen 7 5825U=72\r\n6th Gen AMD Ryzen 5 6600H=68\r\n6th Gen AMD Ryzen 7 6800H=76\r\n6th Gen AMD Ryzen 7 6800HS=76\r\n6th Gen AMD Ryzen 7 7735HS=78\r\n6th Gen AMD Ryzen 9 6900HX=86\r\n7th Gen AMD Ryzen 3 7320U=48\r\n7th Gen AMD Ryzen 3 7330U=48\r\n7th Gen AMD Ryzen 5 7520U=50\r\n7th Gen AMD Ryzen 5 7530U=60\r\n7th Gen AMD Ryzen 5 7535HS=66\r\n7th Gen AMD Ryzen 7 7730U=78\r\n7th Gen AMD Ryzen 7 7735HS=78\r\n7th Gen AMD Ryzen 7 7735U=78\r\n7th Gen AMD Ryzen 7 7745HX=89\r\n7th Gen AMD Ryzen 7 7840H=89\r\n7th Gen AMD Ryzen 7 7840HS=89\r\n7th Gen AMD Ryzen 7040 Series 040=74\r\n7th Gen AMD Ryzen 9 7940HS=93\r\n7th Gen AMD Ryzen 9 7945HX=93\r\n8th Gen Intel Core i5 8250U=38\r\n8th Gen Intel Core i5 8265U=38\r\n8th Gen Intel Core i7 8550U=41\r\n8th Gen Intel Core i9 8950HK=56\r\n9th Gen Intel Core i7 9750H=53\r\n9th Gen Intel Core i9=72\r\nAMD Athlon 7120U=26\r\nAMD Athlon Pro 3045B=21\r\nAMD Athlon Silver 7120U=26\r\nAMD Ryzen 3 7320U=48\r\nApple M1=76\r\nApple M1 Apple M1 Chip=76\r\nApple M1 Max M1 Max=94\r\nApple M1 Pro M1 Pro=88\r\nApple M2=82\r\nApple M2 Apple M2 Chip=82\r\nApple M2 Max M2 Max=98\r\nApple M2 Pro M2 Pro=92\r\nIntel=45\r\nIntel Atom Quad Core Z3735F=14\r\nIntel Celeron Dual Core N4500=18\r\nIntel Celeron N4020=18\r\nIntel Celeron N4500=18\r\nIntel Core i3 N305=54\r\nIntel Core i7=62\r\nIntel N4500=18\r\nIntel Pentium Silver N6000=28\r\nMediaTek MTK8788=18"
+  },
+  {
+   "nama": "Kapasitas Ram",
+   "kolom": "Ram",
+   "bobot": 0.25,
+   "jenis": "benefit",
+   "metode": "angka",
+   "aturan": "2GB=2\r\n4GB=4\r\n8GB=8\r\n12GB=12\r\n16GB=16\r\n24GB=24\r\n32GB=32\r\n64GB=64"
+  },
+  {
+   "nama": "Generasi Ram",
+   "kolom": "Ram_type",
+   "bobot": 0.05,
+   "jenis": "benefit",
+   "metode": "peta",
+   "aturan": "DDR3=1\r\nDDR4=2\r\nDDR4-=2\r\nLPDDR4=2\r\nLPDDR4X=2\r\nLPDDR4x=2\r\nDDR5=3\r\nLPDDR5=3\r\nLPDDR5X=3\r\nLPDDR5x=3\r\nUnified=5"
+  },
+  {
+   "nama": "Jumlah Core dan Thread",
+   "kolom": "CPU",
+   "bobot": 0.15,
+   "jenis": "benefit",
+   "metode": "peta",
+   "aturan": "Dual Core, 2 Threads=2\r\nDual Core, 4 Threads=2\r\nQuad Core=4\r\nQuad Core, 4 Threads=4\r\nQuad Core, 8 Threads=4\r\n5 Cores (1P + 4E), 6 Threads=5\r\nHexa Core (2P + 4E), 8 Threads=6\r\nHexa Core, 12 Threads=6\r\nOcta Core=8\r\nOcta Core (4P + 4E)=8\r\nOcta Core (4P + 4E), 12 Threads=8\r\nOcta Core, 8 Threads=8\r\nOcta Core, 12 Threads=8\r\nOcta Core, 16 Threads=8\r\n10 Cores=10\r\n10 Cores (2P + 8E), 12 Threads=10\r\n10 Cores (6P + 4E), 16 Threads=10\r\n10 Cores (8P + 2E)=10\r\n10 Cores, 12 Threads=10\r\n12 Cores=12\r\n12 Cores (4P + 8E), 16 Threads=12\r\n14 Cores (6P + 8E)=14\r\n14 Cores (6P + 8E), 20 Threads=14\r\n14 Cores, 20 Threads=14\r\n16 Cores (8P + 8E), 24 Threads=16\r\n16 Cores, 32 Threads=16\r\n24 Cores (8P + 16E)=24\r\n24 Cores (8P + 16E), 32 Threads=24"
+  }
+ ]
+}

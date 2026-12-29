@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Dashboard</h1>
+<div class="stats">
+<div><b>{{d.baris|length}}</b>Alternatif laptop</div><div><b>{{K|length}}</b>Kriteria</div>
+<div><b>{{valid|length}}</b>Data diproses</div>
+<div class="top"><b>{% if h %}{{valid[h.urut[0]].nama}}{% else %}Belum ada{% endif %}</b>Preferensi tertinggi {% if h %}({{fmt(h.V[h.urut[0]])}}){% endif %}</div></div>
+{% if err %}<div class="alert alert-warning">{{err}}</div>{% endif %}
+{% if masalah %}<p>{{masalah|length}} baris tidak diproses. <a href="{{url_for('transformasi')}}">Lihat penyebabnya</a></p>{% endif %}
+{{m.grafik(valid,h)}}{% endblock %}

@@ -1,0 +1,6 @@
+{% macro token() %}<input type="hidden" name="t" value="{{session.t}}">{% endmacro %}
+{% macro matriks(judul, M, K, valid, fmt) %}<h2>{{judul}}</h2><div class="table-responsive"><table class="table table-sm table-bordered">
+<tr><th>Alternatif</th>{% for k in K %}<th>{{k.nama}}</th>{% endfor %}</tr>
+{% for v in valid %}<tr><td>A{{loop.index}} {{v.nama}}</td>{% for x in M[loop.index0] %}<td>{{fmt(x)}}</td>{% endfor %}</tr>{% endfor %}</table></div>{% endmacro %}
+{% macro grafik(valid, h) %}{% if h %}<div class="chart" style="height:{{ [260, valid|length*28]|max }}px"><canvas id="grafik"></canvas></div>
+<script type="application/json" id="data-grafik">{"label":[{% for i in h.urut %}{{valid[i].nama|tojson}}{{"," if not loop.last}}{% endfor %}],"nilai":[{% for i in h.urut %}{{h.V[i]}}{{"," if not loop.last}}{% endfor %}]}</script>{% endif %}{% endmacro %}

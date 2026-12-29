@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Perhitungan TOPSIS</h1>
+{% if err %}<div class="alert alert-warning">{{err}}</div>{% else %}
+{{m.matriks('1. Matriks keputusan X', h.X, K, valid, fmt)}}
+<p>2. r<sub>ij</sub> = x<sub>ij</sub> / √(Σ x<sub>ij</sub>²). Pembagi: {% for k in K %}{{k.nama}} = {{fmt(h.pembagi[loop.index0])}}; {% endfor %}</p>
+{{m.matriks('Matriks ternormalisasi R', h.R, K, valid, fmt)}}
+<p>3. y<sub>ij</sub> = w<sub>j</sub> × r<sub>ij</sub>. Bobot: {% for k in K %}{{k.nama}} = {{fmt(h.w[loop.index0])}} ({{k.jenis}}); {% endfor %}</p>
+{{m.matriks('Matriks terbobot Y', h.Y, K, valid, fmt)}}
+<h2>4 dan 5. Solusi ideal</h2><p>Benefit: A+ = maksimum, A- = minimum. Cost sebaliknya.</p><div class="table-responsive"><table class="table table-sm table-bordered">
+<tr><th></th>{% for k in K %}<th>{{k.nama}}</th>{% endfor %}</tr>{% for n,a in [('A+',h.ap),('A-',h.an)] %}<tr><th>{{n}}</th>{% for x in a %}<td>{{fmt(x)}}</td>{% endfor %}</tr>{% endfor %}</table></div>
+<h2>6 sampai 8. Jarak, preferensi, ranking</h2><p>D+ = √Σ(y − A+)², D- = √Σ(y − A-)², V = D- / (D+ + D-)</p>
+{% include 'tabel.html' %}{% endif %}{% endblock %}

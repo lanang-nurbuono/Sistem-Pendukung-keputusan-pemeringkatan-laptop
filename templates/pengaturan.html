@@ -1,0 +1,8 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Pengaturan</h1>
+<form method="post" style="max-width:32rem">{{m.token()}}
+<label class="d-block mb-3">Kolom nama laptop<select class="form-select" name="nama">{% for c in d.kolom %}<option {{'selected' if c==cfg.nama}}>{{c}}</option>{% endfor %}</select></label>
+<label class="d-block mb-3">Format angka pada teks<select class="form-select" name="format"><option value="id">Indonesia (12.500.000 dan 2,4)</option><option value="en" {{'selected' if cfg.format=='en'}}>Internasional (12,500,000 dan 2.4)</option></select></label>
+<label class="d-block mb-3">Angka desimal yang ditampilkan<input class="form-control" type="number" min="2" max="10" name="desimal" value="{{cfg.desimal}}"></label>
+<label class="d-block mb-3"><input type="checkbox" name="duplikat" value="1" {{'checked' if cfg.duplikat}}> Ikutkan data duplikat dalam perhitungan</label>
+<button class="btn btn-primary">Simpan pengaturan</button></form>
+<form method="post" class="mt-4" data-confirm="Hapus semua kriteria dan aturan?">{{m.token()}}<button class="btn btn-outline-danger" name="reset" value="1">Hapus kriteria dan aturan</button></form>{% endblock %}

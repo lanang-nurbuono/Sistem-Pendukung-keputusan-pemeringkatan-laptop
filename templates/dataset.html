@@ -1,0 +1,15 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Dataset Laptop</h1>
+<form method="post" action="{{url_for('impor')}}" enctype="multipart/form-data" class="row g-2 mb-3">{{m.token()}}
+<div class="col-md-5"><input type="file" name="file" accept=".xlsx" class="form-control" required></div>
+{% if d.baris %}<label class="col-auto"><input type="checkbox" name="setuju" value="1"> Ganti data kerja saat ini</label>{% endif %}
+<div class="col-auto"><button class="btn btn-primary">Impor Excel</button></div></form>
+{% if d.kolom %}<p><a class="btn btn-outline-primary" href="{{url_for('baris',i=0)}}">Tambah data</a>
+<a class="btn btn-outline-secondary" href="{{url_for('unduh',kind='dataset')}}">Unduh dataset diproses</a>
+<a class="btn btn-outline-secondary" href="{{url_for('unduh',kind='asli')}}">Unduh file asli</a></p>
+<p>Sel kuning berarti kosong. Baris merah berarti duplikat.</p>
+<div class="table-responsive"><table class="table table-sm table-hover"><tr><th>No</th>{% for c in d.kolom %}<th>{{c}}</th>{% endfor %}<th>Aksi</th></tr>
+{% for r in d.baris %}<tr class="{{'table-danger' if loop.index0 in dup}}"><td>{{loop.index}}</td>
+{% for c in d.kolom %}<td class="{{'table-warning' if kosong(r[c])}}">{{'' if r[c] is none else r[c]}}</td>{% endfor %}
+<td class="text-nowrap"><a class="btn btn-sm btn-link" href="{{url_for('baris',i=loop.index)}}">Edit</a>
+<form class="d-inline" method="post" action="{{url_for('hapus',i=loop.index)}}" data-confirm="Hapus baris {{loop.index}}?">{{m.token()}}<button class="btn btn-sm btn-link text-danger">Hapus</button></form></td></tr>{% endfor %}</table></div>
+{% else %}<p>Belum ada data. Impor file Excel dengan judul kolom di baris pertama.</p>{% endif %}{% endblock %}

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>{{'Edit baris %d'%i if i else 'Tambah data'}}</h1>
+<form method="post">{{m.token()}}{% for c in d.kolom %}<label class="form-label d-block">{{c}}<input class="form-control" name="c{{loop.index0}}" value="{{'' if row.get(c) is none else row.get(c)}}"></label>{% endfor %}
+<button class="btn btn-primary">Simpan data</button> <a href="{{url_for('dataset')}}">Batal</a></form>{% endblock %}

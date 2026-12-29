@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Hasil Ranking</h1>
+{% if err %}<div class="alert alert-warning">{{err}}</div>{% else %}<p>{% for a,b in [('xlsx','Ekspor Excel'),('csv','Ekspor CSV'),('pdf','Laporan PDF')] %}<a class="btn btn-outline-primary" href="{{url_for('unduh',kind=a)}}">{{b}}</a> {% endfor %}</p>
+{% include 'tabel.html' %}{{m.grafik(valid,h)}}{% endif %}{% endblock %}

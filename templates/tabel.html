@@ -1,0 +1,10 @@
+<div class="table-responsive"><table class="table table-hover">
+<tr><th>Peringkat</th><th>Nama laptop</th><th>Baris dataset</th>
+{% for k in K %}<th>C{{loop.index}}: {{k.nama}} ({{k.jenis|capitalize}})</th>{% endfor %}
+<th>D+</th><th>D-</th><th>Preferensi</th><th></th></tr>
+{% for i in h.urut %}<tr>
+<td>{{h.rank[i]}}</td><td>{{valid[i].nama}}</td><td>{{valid[i].no}}</td>
+{% for k in K %}<td>{{valid[i].mentah[k.kolom]|spek(k)}}</td>{% endfor %}
+<td>{{fmt(h.dp[i])}}</td><td>{{fmt(h.dn[i])}}</td><td>{{fmt(h.V[i])}}</td>
+<td><a href="{{url_for('detail',i=i)}}">Detail</a></td></tr>{% endfor %}
+</table></div>

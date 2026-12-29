@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Transformasi Atribut</h1>
+<p>Satu aturan per baris. <b>Ambil angka</b>: kosongkan jika sel hanya memuat satu angka, atau tulis faktor satuan (<code>GB=1</code>, <code>TB=1024</code>).
+<b>Peta</b>: <code>teks persis di sel=nilai</code>. <b>Rentang</b>: <code>0-4=1</code> (batas ikut dihitung).</p>
+{% if not K %}<p>Tambahkan kriteria terlebih dahulu di menu <a href="{{url_for('kriteria')}}">Kriteria dan Bobot</a>.</p>{% else %}
+<form method="post">{{m.token()}}{% for k in K %}{% set n=loop.index0 %}<div class="row g-2 mb-3"><div class="col-md-4"><b>{{k.nama}}</b> (kolom {{k.kolom}})
+<select class="form-select" name="m{{n}}">{% for a,b in metode.items() %}<option value="{{a}}" {{'selected' if a==k.metode}}>{{b}}</option>{% endfor %}</select>
+<details><summary>Isi unik pada kolom</summary><pre>{% for v in d.baris|map(attribute=k.kolom)|reject('none')|map('string')|unique %}{{v}}
+{% endfor %}</pre></details></div><div class="col-md-8"><textarea class="form-control" rows="4" name="a{{n}}">{{k.aturan}}</textarea></div></div>{% endfor %}
+<button class="btn btn-primary">Simpan aturan</button></form>{% endif %}
+{% if masalah %}<h2>Baris yang tidak diproses</h2><ul>{% for x in masalah %}<li>Baris {{x.no}}: {{x.pesan}}</li>{% endfor %}</ul>{% endif %}
+{% if valid %}{{m.matriks('Data hasil transformasi', valid|map(attribute='nilai')|list, K, valid, fmt)}}{% endif %}{% endblock %}

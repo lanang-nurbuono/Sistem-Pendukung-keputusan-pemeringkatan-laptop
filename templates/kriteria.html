@@ -1,0 +1,11 @@
+{% extends 'base.html' %}{% import 'macro.html' as m %}{% block isi %}<h1>Kriteria dan Bobot</h1>
+{% if not d.kolom %}<p>Impor dataset terlebih dahulu.</p>{% else %}
+<p>Isi bobot dengan skala apa pun (misalnya 30, 25, 20). Saat disimpan, totalnya dijadikan 1. Isi baris terakhir untuk menambah kriteria.</p>
+<form method="post">{{m.token()}}<div class="table-responsive"><table class="table"><tr><th>Nama</th><th>Kolom sumber</th><th>Bobot</th><th>Jenis</th><th>Hapus</th></tr>
+{% for k in K + [{}] %}{% set n=loop.index0 %}<tr><td><input type="hidden" name="idx" value="{{n}}"><input class="form-control" name="nama{{n}}" value="{{k.nama}}"></td>
+<td><select class="form-select" name="kolom{{n}}"><option value="">Pilih kolom</option>{% for c in d.kolom %}<option {{'selected' if c==k.kolom}}>{{c}}</option>{% endfor %}</select></td>
+<td><input class="form-control" name="bobot{{n}}" value="{{k.bobot if k else ''}}"></td>
+<td><select class="form-select" name="jenis{{n}}"><option value="benefit">Benefit</option><option value="cost" {{'selected' if k.jenis=='cost'}}>Cost</option></select></td>
+<td>{% if k %}<input type="checkbox" name="hapus{{n}}" value="1">{% endif %}</td></tr>{% endfor %}</table></div>
+<button class="btn btn-primary">Simpan dan normalisasi</button></form>
+{% if valid and K %}{{m.matriks('Nilai numerik tiap alternatif', valid|map(attribute='nilai')|list, K, valid, fmt)}}{% endif %}{% endif %}{% endblock %}
